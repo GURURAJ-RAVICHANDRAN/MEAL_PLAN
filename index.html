@@ -196,6 +196,13 @@ main{max-width:1360px;padding:26px clamp(14px,3vw,34px) 56px}
 @media(max-width:700px){.app-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.app-nav a{white-space:normal}.dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:390px){.dashboard-stats{grid-template-columns:1fr}.stat-tile{justify-content:flex-start}}
 
+
+/* Collapsible pantry stock list */
+.inventory-toggle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:12px 0 4px;padding:12px 14px;border:1px solid #d7e5d3;border-radius:12px;background:#f1f7ed;color:#245b38;font-weight:800}
+.inventory-toggle:hover{background:#e7f1e2}
+#stock-list[hidden]{display:none!important}
+#stock-list:not([hidden]){margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -226,7 +233,8 @@ main{max-width:1360px;padding:26px clamp(14px,3vw,34px) 56px}
 <button id="stock-add" type="button">Add stock</button>
 </div>
 <p id="stock-status" class="status" role="status" aria-live="polite">No ingredients added yet.</p>
-<ul id="stock-list" class="inventory-list" aria-label="Current ingredient stock"></ul>
+<button id="inventory-toggle" class="ghost inventory-toggle" type="button" aria-expanded="false" aria-controls="stock-list">View inventory <span id="inventory-count-label"> (0 items)</span> <span aria-hidden="true">▾</span></button>
+<ul id="stock-list" class="inventory-list inventory-collapsed" aria-label="Current ingredient stock" hidden></ul>
 </section>
 <section class="card spending-card"><h2 class="section-title">Spending tracker</h2>
 <div class="nums"><div><b id="spent">0</b><span>Spent (Rs)</span></div><div><b id="left">1800</b><span>Left of target</span></div><div><b>2300</b><span>Hard limit</span></div></div>
@@ -439,7 +447,21 @@ draw();
   $("cook-b").addEventListener("click",()=>cook("b"));
   $("cook-l").addEventListener("click",()=>cook("l"));
   $("cook-d").addEventListener("click",()=>cook("d"));
+
   draw();
+  const toggle=document.getElementById("inventory-toggle"),countLabel=document.getElementById("inventory-count-label");
+  function updateInventoryToggle(){
+    const count=Object.keys(stock).length;
+    countLabel.textContent=" ("+count+" "+(count===1?"item":"items")+")";
+    toggle.innerHTML=(list.hidden?"View inventory":"Hide inventory")+' <span id="inventory-count-label"> ('+count+' '+(count===1?'item':'items')+')</span> <span aria-hidden="true">'+(list.hidden?'▾':'▴')+'</span>';
+    toggle.setAttribute("aria-expanded",String(!list.hidden));
+  }
+  toggle.addEventListener("click",()=>{list.hidden=!list.hidden;updateInventoryToggle();});
+  const originalSave=save;
+  // Keep the item count synchronized whenever stock changes.
+  const stockObserver=new MutationObserver(updateInventoryToggle);
+  stockObserver.observe(list,{childList:true,subtree:true});
+  updateInventoryToggle();
 })();
 </script>
 
