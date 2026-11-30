@@ -6,53 +6,87 @@
 <meta name="theme-color" content="#101b17">
 <title>Meal Planner</title>
 <style>
-:root{--bg:#0f1a15;--surface:#1a2822;--surface2:#233329;--text:#f2f5ee;--muted:#a9b9ad;--accent:#c9ef9b;--on-accent:#12200f;--gold:#ffd18b;--line:#34493d;--warn:#ff9b8a;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--r:16px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{width:min(100%,640px);margin:0 auto;padding:var(--s3) var(--s2) var(--s4)}
-h1{font-size:1.75rem;line-height:1.2;margin:0 0 var(--s1);color:var(--accent)}
-h2{font-size:1.125rem;margin:0 0 var(--s2);color:var(--accent)}
-h3{font-size:.875rem;margin:var(--s2) 0 var(--s1);color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
-.sub{margin:0 0 var(--s3);color:var(--muted)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin-bottom:var(--s2)}
-label.l{display:block;font-size:.875rem;color:var(--muted);margin-bottom:var(--s1)}
-select,input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 var(--s2);background:var(--bg);color:var(--text);font:inherit}
-input{margin-bottom:var(--s1)}
-select:focus,input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button{min-height:48px;border-radius:12px;border:0;padding:0 var(--s2);background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;width:100%;cursor:pointer}
-button.ghost{background:var(--surface2);color:var(--text);width:auto;min-height:48px;font-weight:600}
-.meta{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:var(--s2)}
-.chip{background:var(--surface2);color:var(--gold);border-radius:999px;padding:4px 12px;font-size:.875rem;font-weight:600}
-ul.ing,ol.steps{margin:0;padding-left:var(--s3)}
-ul.ing li,ol.steps li{padding:4px 0}
-ol.steps li{padding:6px 0}
-.hint{color:var(--muted);font-size:.9375rem;margin:var(--s2) 0 0}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1);margin-bottom:var(--s1)}
-.nums div{background:var(--surface2);border-radius:12px;padding:12px 8px;text-align:center}
-.nums b{display:block;font-size:1.25rem;color:var(--gold)}
-.nums span{font-size:.75rem;color:var(--muted)}
-progress{width:100%;height:12px;accent-color:var(--accent);margin:var(--s1) 0 var(--s2)}
-.status{margin:var(--s2) 0 0;font-size:.9375rem;color:var(--muted)}
-.status.warn{color:var(--warn);font-weight:600}
-.log{list-style:none;margin:var(--s2) 0 0;padding:0}
-.log li{display:flex;justify-content:space-between;align-items:center;gap:var(--s1);background:var(--surface2);border-radius:12px;padding:var(--s1) var(--s2);margin-bottom:var(--s1)}
-@media (prefers-reduced-motion:no-preference){.card{transition:border-color .2s}.card:focus-within{border-color:var(--accent)}}
+:root{
+  color-scheme:dark;
+  --bg:#0b1511;--surface:#14231c;--surface-raised:#1b2d24;--surface-soft:#22372b;
+  --text:#f4f7f1;--muted:#b3c1b6;--accent:#c9ef9b;--accent-strong:#a8dc72;
+  --on-accent:#14200f;--gold:#ffd18b;--line:#30483a;--danger:#ff9b8a;
+  --shadow:0 18px 50px rgba(0,0,0,.18);--radius:22px;
+  --space:clamp(16px,3vw,28px);
+}
+*{box-sizing:border-box;min-width:0}
+html{min-width:320px;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;min-width:320px;max-width:100%;overflow-x:clip;background:radial-gradient(ellipse at 50% -15%,#203b2b 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{width:100%;max-width:1120px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,36px) 64px}
+.hero{position:relative;isolation:isolate;padding:clamp(22px,4vw,38px);margin-bottom:26px;border:1px solid rgba(201,239,155,.16);border-radius:28px;background:linear-gradient(135deg,rgba(35,58,43,.96),rgba(19,36,28,.88));box-shadow:var(--shadow);overflow:hidden}
+.hero:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:-90px;top:-120px;border-radius:50%;background:rgba(201,239,155,.10);filter:blur(2px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--accent);border-radius:9px}
+h1{max-width:14ch;margin:0;color:var(--text);font-size:clamp(2rem,6vw,3.35rem);line-height:1.06;letter-spacing:-.045em}
+.sub{max-width:56ch;margin:14px 0 0;color:var(--muted);font-size:clamp(1rem,2vw,1.1rem)}
+.section-title{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:var(--text);font-size:1.18rem;letter-spacing:-.02em}
+.section-title:before{content:"";width:4px;height:22px;flex:0 0 4px;border-radius:8px;background:var(--accent)}
+.meal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.card{min-width:0;padding:clamp(18px,2.5vw,24px);margin:0 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(27,45,36,.98),rgba(18,34,26,.98));box-shadow:var(--shadow)}
+.meal-card{height:100%}
+label.l{display:block;margin:0 0 9px;color:var(--muted);font-size:.88rem;font-weight:650}
+select,input{display:block;width:100%;max-width:100%;min-height:52px;border:1px solid #3b5545;border-radius:14px;padding:0 15px;background:#0e1b14;color:var(--text);font:inherit;transition:border-color .18s,box-shadow .18s}
+select{cursor:pointer}
+input::placeholder{color:#819387}
+select:hover,input:hover{border-color:#6b8c70}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:14px;padding:0 20px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.05);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.ghost{min-height:40px;padding:0 13px;background:#30483a;color:var(--text);font-size:.85rem}
+.empty{margin:16px 0 0;color:var(--muted);font-size:.94rem}
+.time{display:inline-flex;margin:16px 0 2px;padding:5px 10px;border:1px solid rgba(201,239,155,.2);border-radius:999px;background:rgba(201,239,155,.08);color:var(--accent);font-size:.82rem;font-weight:700}
+h4{margin:18px 0 8px;color:var(--gold);font-size:.95rem}
+ul.ing,ol.steps{margin:0;padding-left:22px}
+#bd ul,#ld ul,#dd ul,#bd ol,#ld ol,#dd ol{padding-left:22px}
+#bd li,#ld li,#dd li{padding:5px 0;color:#e7eee7}
+#bd ol li,#ld ol li,#dd ol li{padding:7px 0}
+.spending-card{margin-top:2px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.nums div{min-width:0;padding:16px 10px;border:1px solid rgba(255,255,255,.045);border-radius:16px;background:var(--surface-soft);text-align:center}
+.nums b{display:block;color:var(--gold);font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.2;font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:7px;color:var(--muted);font-size:.78rem;line-height:1.35}
+progress{display:block;width:100%;height:12px;margin:16px 0 22px;overflow:hidden;border:0;border-radius:999px;background:#34483b;accent-color:var(--accent)}
+progress::-webkit-progress-bar{border-radius:999px;background:#34483b}
+progress::-webkit-progress-value{border-radius:999px;background:linear-gradient(90deg,var(--accent-strong),var(--accent))}
+progress::-moz-progress-bar{border-radius:999px;background:var(--accent)}
+#amt{margin-bottom:16px}
+#note{margin-bottom:18px}
+#add{width:100%}
+.status{margin:16px 0 0;padding:12px 14px;border:1px solid rgba(201,239,155,.16);border-radius:12px;background:rgba(201,239,155,.06);color:var(--accent);font-size:.92rem;font-weight:650}
+.status.warn{border-color:rgba(255,155,138,.25);background:rgba(255,155,138,.08);color:var(--danger)}
+.log{display:grid;gap:9px;list-style:none;margin:16px 0 0;padding:0}
+.log li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-raised)}
+.log li span{overflow-wrap:anywhere;color:#e8eee8;font-size:.9rem}
+@media(max-width:760px){.meal-grid{grid-template-columns:1fr;gap:0}.meal-card{height:auto}.hero{border-radius:22px}}
+@media(max-width:380px){main{padding-right:14px;padding-left:14px}.nums{gap:7px}.nums div{padding:13px 5px}.nums span{font-size:.72rem}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
+<header class="hero">
+<p class="eyebrow">Your everyday food planner</p>
 <h1>What shall we cook?</h1>
-<p class="sub">Pick a dish for each meal. Track what you spend below.</p>
-<section class="card"><h2>Breakfast</h2><label class="l" for="b">Choose a dish</label><select id="b"></select><div id="bd"></div></section>
-<section class="card"><h2>Lunch</h2><label class="l" for="l">Choose a dish</label><select id="l"></select><div id="ld"></div></section>
-<section class="card"><h2>Dinner</h2><label class="l" for="d">Choose a dish</label><select id="d"></select><div id="dd"></div></section>
-<section class="card"><h2>Spending tracker</h2>
+<p class="sub">Choose simple meals, see exactly what you need, and keep your monthly food spending on track.</p>
+</header>
+<div class="meal-grid">
+<section class="card meal-card"><h2 class="section-title">Breakfast</h2><label class="l" for="b">Choose a dish</label><select id="b" aria-label="Choose breakfast"></select><div id="bd" aria-live="polite"><p class="empty">Choose a breakfast to see ingredients and steps.</p></div></section>
+<section class="card meal-card"><h2 class="section-title">Lunch</h2><label class="l" for="l">Choose a dish</label><select id="l" aria-label="Choose lunch"></select><div id="ld" aria-live="polite"><p class="empty">Choose a lunch to see ingredients and steps.</p></div></section>
+<section class="card meal-card"><h2 class="section-title">Dinner</h2><label class="l" for="d">Choose a dish</label><select id="d" aria-label="Choose dinner"></select><div id="dd" aria-live="polite"><p class="empty">Choose a dinner to see ingredients and steps.</p></div></section>
+</div>
+<section class="card spending-card"><h2 class="section-title">Spending tracker</h2>
 <div class="nums"><div><b id="spent">0</b><span>Spent (Rs)</span></div><div><b id="left">1800</b><span>Left of target</span></div><div><b>2300</b><span>Hard limit</span></div></div>
-<progress id="bar" max="2300" value="0"></progress>
+<progress id="bar" max="2300" value="0" aria-label="Food spending against the Rs 2300 hard limit"></progress>
 <label class="l" for="amt">Amount spent (Rs)</label><input id="amt" type="number" min="1" inputmode="numeric" placeholder="e.g. 120">
 <label class="l" for="note">What did you buy? (optional)</label><input id="note" type="text" placeholder="e.g. eggs and tomatoes">
-<button id="add">Add expense</button>
-<p id="status" class="status">Within target</p>
+<button id="add" type="button">Add expense</button>
+<p id="status" class="status" role="status" aria-live="polite">Within target</p>
 <ul id="log" class="log"></ul>
 </section>
 </main>
@@ -113,7 +147,7 @@ if(total>HARD){st.textContent='Over the Rs '+HARD+' hard limit. Stop extra buyin
 else if(total>TARGET){st.textContent='Above the Rs '+TARGET+' target. Be careful.';st.className='status warn'}
 else{st.textContent='Within target';st.className='status'}
 const log=document.getElementById('log');
-log.innerHTML=items.slice().reverse().map((x,k)=>{const idx=items.length-1-k;return '<li><span>'+fmt(x.t)+' - Rs '+x.a+(x.n?' - '+x.n:'')+'</span><button data-i="'+idx+'">Remove</button></li>'}).join('');
+log.innerHTML=items.slice().reverse().map((x,k)=>{const idx=items.length-1-k;return '<li><span>'+fmt(x.t)+' - Rs '+x.a+(x.n?' - '+x.n:'')+'</span><button class="ghost" type="button" aria-label="Remove expense" data-i="'+idx+'">Remove</button></li>'}).join('');
 log.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{items.splice(Number(b.dataset.i),1);save()}));
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(items));draw()}
