@@ -119,8 +119,13 @@ progress::-webkit-progress-bar{background:#e2eae0}
 
 
 #recipe-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.recipe-group{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface-raised)}
-.recipe-group h3{margin:0 0 10px;color:var(--text);font-size:1rem}
+.recipe-group{border:1px solid var(--line);border-radius:14px;background:var(--surface-raised);overflow:hidden}
+.recipe-group summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;cursor:pointer;list-style:none;color:var(--text);font-weight:800;font-size:1rem}
+.recipe-group summary::-webkit-details-marker{display:none}
+.recipe-group summary:after{content:"＋";color:var(--accent);font-size:1.25rem;font-weight:800}
+.recipe-group[open] summary:after{content:"−"}
+.recipe-group-content{padding:0 16px 14px}
+.recipe-group-content .recipe-review-item:first-child{border-top:1px solid var(--line)}
 .recipe-review-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
 .recipe-review-item button{min-height:34px;padding:0 10px;font-size:.78rem;white-space:nowrap}
 .recipe-review-item.omitted span{text-decoration:line-through;color:var(--muted)}
@@ -373,7 +378,7 @@ draw();
  const key='meal-planner-omitted-recipes-v1';let omitted=[];try{omitted=JSON.parse(localStorage.getItem(key))||[]}catch(e){}
  const groups=[['Breakfast','b'],['Lunch','l'],['Dinner','d']],catalog=document.getElementById('recipe-catalog');
  function refreshSelectors(){groups.forEach(([label,slot])=>{const sel=document.getElementById(slot),old=sel.value,available=MEALS[slot].map((d,i)=>({d,i})).filter(x=>!omitted.includes(slot+':'+x.d.n));sel.innerHTML='<option value="">Choose a dish</option>'+available.map(x=>'<option value="'+x.i+'">'+x.d.n+'</option>').join('');if(available.some(x=>String(x.i)===old))sel.value=old;else document.getElementById(({b:'bd',l:'ld',d:'dd'})[slot]).innerHTML='<p class="empty">Choose a dish to see ingredients and steps.</p>';});}
- function render(){catalog.innerHTML='';groups.forEach(([label,slot])=>{const box=document.createElement('div');box.className='recipe-group';const h=document.createElement('h3');h.textContent=label+' ('+MEALS[slot].length+')';box.appendChild(h);MEALS[slot].forEach(d=>{const row=document.createElement('div');row.className='recipe-review-item'+(omitted.includes(slot+':'+d.n)?' omitted':'');const name=document.createElement('span');name.textContent=d.n;const btn=document.createElement('button');btn.type='button';btn.className='ghost';const isOut=omitted.includes(slot+':'+d.n);btn.textContent=isOut?'Restore':'Omit';btn.addEventListener('click',()=>{const id=slot+':'+d.n;if(omitted.includes(id))omitted=omitted.filter(x=>x!==id);else omitted.push(id);localStorage.setItem(key,JSON.stringify(omitted));render();refreshSelectors();});row.append(name,btn);box.appendChild(row);});catalog.appendChild(box);});}
+ function render(){catalog.innerHTML='';groups.forEach(([label,slot])=>{const box=document.createElement('details');box.className='recipe-group';const summary=document.createElement('summary');const kept=MEALS[slot].filter(d=>!omitted.includes(slot+':'+d.n)).length;summary.textContent=label+' · '+kept+' active / '+MEALS[slot].length+' total';box.appendChild(summary);const content=document.createElement('div');content.className='recipe-group-content';MEALS[slot].forEach(d=>{const row=document.createElement('div');row.className='recipe-review-item'+(omitted.includes(slot+':'+d.n)?' omitted':'');const name=document.createElement('span');name.textContent=d.n;const btn=document.createElement('button');btn.type='button';btn.className='ghost';const isOut=omitted.includes(slot+':'+d.n);btn.textContent=isOut?'Restore':'Omit';btn.addEventListener('click',()=>{const id=slot+':'+d.n;if(omitted.includes(id)){omitted=omitted.filter(x=>x!==id);}else{if(!window.confirm('Omit "'+d.n+'" from '+label+'? It will be hidden from the meal selector.'))return;omitted.push(id);}localStorage.setItem(key,JSON.stringify(omitted));render();refreshSelectors();});row.append(name,btn);content.appendChild(row);});box.appendChild(content);catalog.appendChild(box);});}
  render();refreshSelectors();
 })();
 </script>
