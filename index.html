@@ -75,6 +75,48 @@ progress::-moz-progress-bar{border-radius:999px;background:var(--accent)}
 .cook-row button{min-height:42px}
 @media(max-width:600px){.inventory-actions{grid-template-columns:1fr 1fr}.inventory-actions>div:first-child,.inventory-actions button{grid-column:1/-1}.inventory-actions button{width:100%}}
 
+
+/* Visual clarity refresh */
+:root{--bg:#f4f7f2;--surface:#ffffff;--surface-raised:#f8faf6;--surface-soft:#edf3e9;--text:#1b2b20;--muted:#5d6c60;--accent:#347a45;--accent-strong:#28663a;--on-accent:#fff;--gold:#76551d;--line:#dce6dc;--danger:#b33c2e;--shadow:0 8px 26px rgba(29,58,35,.07);--radius:18px}
+body{background:linear-gradient(180deg,#eaf2e8 0,#f7f9f6 340px,var(--bg) 100%);color:var(--text)}
+main{max-width:1180px;padding-top:34px}
+.hero{background:linear-gradient(125deg,#183f29,#2f7041);border:0;box-shadow:0 16px 38px rgba(26,74,42,.16)}
+.hero .sub{color:#e2eee4}
+.eyebrow{color:#d4f0c7}.eyebrow:before{background:#d4f0c7}
+.section-title{font-size:1.12rem;color:#213c29;margin-bottom:16px}
+.card{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow);border-radius:20px}
+.meal-grid{gap:18px}
+.meal-card{border-top:4px solid #6da978}
+label.l{color:#43584a;font-size:.9rem}
+select,input{background:#fbfdf9;color:#203126;border-color:#cbd9cc;border-radius:12px;min-height:48px}
+select:hover,input:hover{border-color:#6c9a73}
+select:focus-visible,input:focus-visible,button:focus-visible{outline-color:#347a45}
+button{background:#347a45;color:#fff;border-radius:12px;min-height:48px;box-shadow:0 3px 8px rgba(42,105,58,.12)}
+button:hover{background:#28663a;filter:none}
+button.ghost{background:#edf4ed;color:#285c35;border:1px solid #d4e3d5;box-shadow:none}
+button.ghost:hover{background:#e0eee1}
+.empty{padding:12px 14px;border:1px dashed #cbd9cc;border-radius:12px;background:#fafcf9;color:#68786b}
+.time{margin:14px 0 8px;padding:6px 11px;background:#edf6ec;border-color:#d8e9d7;color:#2d6c3c}
+h4{margin:20px 0 9px;color:#315e3a;font-size:.98rem}
+#bd ul,#ld ul,#dd ul{padding:0;list-style:none;display:grid;gap:7px}
+#bd ul li,#ld ul li,#dd ul li{padding:9px 11px;border:1px solid #e5ece4;border-radius:10px;background:#f8faf7;color:#29392d}
+#bd ol,#ld ol,#dd ol{padding-left:25px}
+#bd ol li,#ld ol li,#dd ol li{padding:8px 5px;color:#35463a;border-bottom:1px solid #edf1ec}
+#bd ol li::marker,#ld ol li::marker,#dd ol li::marker{color:#347a45;font-weight:800}
+.nums div{background:#f1f6ef;border-color:#e0e9de}
+.nums b{color:#2e6d3c}
+.nums span{color:#5c6c60}
+progress{background:#e2eae0}
+progress::-webkit-progress-bar{background:#e2eae0}
+.status{background:#eef6ed;border-color:#d8e8d5;color:#2d6739}
+.status.warn{background:#fff3ef;border-color:#f0d4cb;color:#a43e30}
+.log li,.inventory-list li{background:#f9fbf8;border-color:#e0e9df}
+.log li span{color:#344638}
+.inventory-note{color:#607064}
+@media(min-width:761px){.meal-card{min-height:310px}}
+@media(max-width:760px){main{padding-top:20px}.meal-grid{gap:2px}.meal-card{margin-bottom:14px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:light}}
+
 </style>
 </head>
 <body>
@@ -164,7 +206,7 @@ box.innerHTML='<p class="empty">Pick a dish to see the ingredients and steps.</p
 sel.addEventListener('change',()=>{
 if(sel.value===''){box.innerHTML='<p class="empty">Pick a dish to see the ingredients and steps.</p>';return}
 const d=list[Number(sel.value)];
-box.innerHTML='<p class="time">About '+d.t+'</p><h4>Ingredients (1 serving)</h4><ul>'+d.i.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>Steps</h4><ol>'+d.s.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+box.innerHTML='<p class="time">Total cooking time: '+d.t+'</p><h4>Ingredients needed · 1 serving</h4><ul>'+d.i.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>Step-by-step cooking guide</h4><ol>'+d.s.map((x,k)=>'<li><strong>Step '+(k+1)+':</strong> '+x+'</li>').join('')+'</ol><p class="inventory-note">Check your ingredient inventory before cooking. Stock is deducted only when you select “Mark cooked”.</p>';
 });
 }
 setup('b','bd',MEALS.b);
