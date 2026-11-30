@@ -117,6 +117,14 @@ progress::-webkit-progress-bar{background:#e2eae0}
 @media(max-width:760px){main{padding-top:20px}.meal-grid{gap:2px}.meal-card{margin-bottom:14px}}
 @media(prefers-color-scheme:dark){:root{color-scheme:light}}
 
+
+#recipe-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.recipe-group{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface-raised)}
+.recipe-group h3{margin:0 0 10px;color:var(--text);font-size:1rem}
+.recipe-review-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+.recipe-review-item button{min-height:34px;padding:0 10px;font-size:.78rem;white-space:nowrap}
+.recipe-review-item.omitted span{text-decoration:line-through;color:var(--muted)}
+@media(max-width:760px){#recipe-catalog{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -132,6 +140,11 @@ progress::-webkit-progress-bar{background:#e2eae0}
 <section class="card meal-card"><h2 class="section-title">Dinner</h2><label class="l" for="d">Choose a dish</label><select id="d" aria-label="Choose dinner"></select><div id="dd" aria-live="polite"><p class="empty">Choose a dinner to see ingredients and steps.</p></div><div class="cook-row"><button class="ghost" id="cook-d" type="button">Mark dinner cooked</button></div></section>
 </div>
 
+<section class="card" id="recipe-review">
+<h2 class="section-title">Recipe review list · 50 dishes</h2>
+<p class="inventory-note">Review every recipe here. Choose “Keep” for dishes you may cook, or “Omit” to hide a dish from the meal selectors. Your choices are saved on this device and can be changed anytime.</p>
+<div id="recipe-catalog"></div>
+</section>
 <section class="card" id="inventory-card">
 <h2 class="section-title">Ingredient inventory</h2>
 <p class="inventory-note">Add purchased ingredients and quantities. Tomatoes, onions and other vegetables are counted as pieces; pantry items use cups, tablespoons or teaspoons. Stock stays saved on this device.</p>
@@ -197,6 +210,41 @@ MEALS.d.push(
 {n:"Potato tomato rice",t:"30 min",i:["1/2 cup rice","1 potato","1 tomato","1/4 onion","1 green chilli","1/4 tsp jeera","1/4 tsp turmeric","1 tsp oil, salt","1 cup water"],s:["Rinse rice. Dice potato, tomato and onion.","Heat oil, add jeera, onion and chilli. Cook 2 minutes.","Add potato, tomato, turmeric and salt; cook 3 minutes.","Add rice and water. Cover and cook on low until rice is tender. Rest 5 minutes."]},
 {n:"Garlic pepper egg rice",t:"15 min",i:["1 cup cooked rice","2 eggs","2 garlic cloves","1/2 tsp pepper","1/4 onion","1 tsp oil, salt"],s:["Heat oil and cook chopped garlic and onion until fragrant.","Add beaten eggs and scramble until fully cooked.","Add cooked rice, pepper and salt.","Stir-fry for 2 to 3 minutes and serve hot."]}
 );
+
+MEALS.b.push(
+{n:"Onion tomato uthappam",t:"18 min",i:["1/2 cup rice","1/4 cup toor dal","1/4 onion","1 tomato","1 green chilli","1 tsp oil","salt"],s:["Soak rice and dal for 3 hours, then grind with water to a thick batter (or use leftover dosa batter if available).","Spread a thick round on a hot greased tawa.","Top with finely chopped onion, tomato and chilli; press gently.","Cook covered on medium-low for 3 minutes, flip and cook 2 minutes more."]},
+{n:"Carrot egg scramble",t:"12 min",i:["2 eggs","1/2 carrot","1/4 onion","1 green chilli","1 tsp oil","salt"],s:["Grate the carrot and finely chop onion and chilli.","Heat oil; cook onion and chilli for 2 minutes, then add carrot and cook 3 minutes.","Beat eggs with salt, pour into the pan and stir gently.","Cook until the egg is fully set; serve hot."]},
+{n:"Potato masala roti",t:"25 min",i:["1 potato","1/2 cup wheat flour","1/4 onion","1/4 tsp jeera","1/4 tsp chilli powder","1 tsp oil","salt"],s:["Boil and mash the potato. Mix with onion, jeera, chilli powder and salt.","Add wheat flour and enough water to make a soft dough; rest 5 minutes.","Divide, roll into two rotis and dust lightly with flour.","Cook on a hot tawa, turning and brushing lightly with oil until cooked through."]},
+{n:"Garlic tomato bread toast",t:"10 min",i:["2 slices bread","1 tomato","1 garlic clove","1/4 onion","1 tsp oil","salt","1/4 tsp black pepper"],s:["Finely chop tomato and onion; crush the garlic.","Heat oil and cook garlic and onion for 1 minute.","Add tomato, salt and pepper; cook until thick, about 4 minutes.","Spread on bread and toast both sides on a pan until crisp."]},
+{n:"Peanut potato chaat",t:"15 min",i:["1 potato","2 tbsp peanuts","1/4 onion","1/2 tomato","1 tsp lemon juice","1/4 tsp chilli powder","salt"],s:["Boil potato until tender, cool slightly and cube.","Dry-roast peanuts in a pan until fragrant.","Mix potato, chopped onion and tomato with chilli powder and salt.","Top with peanuts and lemon juice; serve immediately."]},
+{n:"Savory wheat pancake",t:"15 min",i:["1/2 cup wheat flour","1/4 onion","1/2 tomato","1 green chilli","1/4 tsp jeera","1 tsp oil","salt"],s:["Whisk wheat flour with water into a smooth pourable batter.","Mix in chopped onion, tomato, chilli, jeera and salt.","Pour a thin pancake onto a lightly oiled hot pan.","Cook 2 minutes per side until golden and cooked through."]},
+{n:"Cabbage egg omelette",t:"12 min",i:["2 eggs","1/2 cup cabbage","1/4 onion","1 green chilli","1 tsp oil","salt","1/4 tsp black pepper"],s:["Shred cabbage finely and chop onion and chilli.","Beat eggs with salt and pepper; stir in vegetables.","Heat oil in a pan and pour in the mixture.","Cook covered on low until set, flip carefully and cook 1 minute more."]},
+{n:"Lemon peanut toast",t:"10 min",i:["2 slices bread","2 tbsp peanuts","1 tsp lemon juice","1/4 tsp chilli powder","1 tsp oil","salt"],s:["Toast bread on a dry pan until crisp.","Crush roasted peanuts roughly.","Mix peanuts with lemon juice, chilli powder and a pinch of salt.","Drizzle a little oil over toast and spread the peanut mixture on top."]},
+{n:"Tomato jeera wheat dosa",t:"15 min",i:["1/2 cup wheat flour","1 tomato","1/4 tsp jeera","1 green chilli","1 tsp oil","salt"],s:["Whisk wheat flour with water, jeera and salt into a thin batter.","Finely chop tomato and chilli and mix into the batter.","Pour thinly onto a hot oiled tawa.","Cook until edges lift and underside is golden; flip briefly and serve."]}
+);
+MEALS.l.push(
+{n:"Potato peas rice",t:"30 min",i:["1/2 cup rice","1 potato","1/4 cup green peas","1/4 onion","1 tomato","1/4 tsp jeera","1 tsp oil","salt","1 cup water"],s:["Rinse rice; dice potato, onion and tomato.","Heat oil, add jeera and onion; cook 2 minutes.","Add potato, peas and tomato; cook 3 minutes with salt.","Add rice and water, cover and cook on low until rice and potato are tender. Rest 5 minutes."]},
+{n:"Spinach dal rice",t:"35 min",i:["1/2 cup rice","1/4 cup toor dal","1 cup spinach","1 tomato","1/4 onion","1/4 tsp turmeric","1 tsp oil","salt"],s:["Rinse rice and dal. Pressure-cook with turmeric and 2 cups water until soft.","Wash and chop spinach; chop tomato and onion.","Heat oil, cook onion and tomato until soft, then add spinach.","Cook 3 minutes until wilted; stir in the cooked dal-rice and simmer 4 minutes."]},
+{n:"Beans carrot poriyal with rice",t:"25 min",i:["1/2 cup rice","1/2 cup beans","1/2 carrot","1/4 tsp mustard seeds","1/4 tsp turmeric","1 tsp oil","salt"],s:["Cook rice separately and keep covered.","Chop beans and carrot into small pieces.","Heat oil, pop mustard seeds, add vegetables, turmeric, salt and 2 tbsp water.","Cover and cook 8 to 10 minutes, stirring once, until tender. Serve with rice."]},
+{n:"Tomato egg rice bowl",t:"20 min",i:["1 cup cooked rice","2 eggs","1 tomato","1/4 onion","1 garlic clove","1/4 tsp chilli powder","1 tsp oil","salt"],s:["Heat oil and cook onion and garlic for 2 minutes.","Add chopped tomato, chilli powder and salt; cook until pulpy.","Push masala aside, scramble eggs until fully cooked.","Fold in cooked rice and toss for 2 minutes."]},
+{n:"Cabbage moong dal khichdi",t:"30 min",i:["1/2 cup rice","1/4 cup moong dal","1/2 cup cabbage","1/4 onion","1/4 tsp turmeric","1/2 tsp jeera","1 tsp oil","salt","2 cups water"],s:["Rinse rice and moong dal together.","Heat oil in a pressure cooker; add jeera and onion and cook 2 minutes.","Add cabbage, rice, dal, turmeric, salt and water.","Pressure-cook for 3 whistles; allow pressure to release naturally and stir gently."]},
+{n:"Soy chunk tomato pulao",t:"30 min",i:["1/2 cup rice","1/4 cup dry soy chunks","1 tomato","1/4 onion","1 garlic clove","1/4 tsp chilli powder","1 tsp oil","salt","1 cup water"],s:["Soak soy chunks in hot water for 10 minutes, rinse and squeeze dry.","Heat oil; cook onion and garlic for 2 minutes, then add tomato and chilli powder.","Add soy chunks and rice; stir for 1 minute.","Add water and salt, cover and cook on low until rice is tender. Rest 5 minutes."]},
+{n:"Lemon spinach rice",t:"18 min",i:["1 cup cooked rice","1 cup spinach","1/4 tsp mustard seeds","1 green chilli","1/4 tsp turmeric","1 tsp lemon juice","1 tsp oil","salt"],s:["Wash and chop spinach; heat oil and pop mustard seeds.","Add chilli and spinach; cook until wilted and most moisture evaporates.","Add turmeric, salt and cooked rice; toss gently for 2 minutes.","Switch off heat, mix in lemon juice and serve."]},
+{n:"Peanut cabbage rice",t:"18 min",i:["1 cup cooked rice","1/2 cup cabbage","2 tbsp peanuts","1/4 tsp mustard seeds","1 green chilli","1/4 tsp turmeric","1 tsp oil","salt"],s:["Roast peanuts in a dry pan and set aside.","Heat oil, pop mustard seeds and add chopped chilli.","Add shredded cabbage, turmeric and salt; stir-fry 4 minutes.","Add cooked rice and peanuts; toss until hot."]},
+{n:"Potato tomato dal",t:"35 min",i:["1/4 cup toor dal","1 potato","1 tomato","1/4 onion","1/4 tsp turmeric","1/2 tsp chilli powder","1 tsp oil","salt","1.5 cups water"],s:["Rinse dal; dice potato and tomato.","Pressure-cook dal, potato and turmeric with water until soft.","Heat oil in a pan, cook onion and tomato until pulpy; add chilli powder.","Stir in cooked dal and potato, add salt and simmer 5 minutes."]}
+);
+MEALS.d.push(
+{n:"Garlic spinach dal",t:"30 min",i:["1/4 cup toor dal","1 cup spinach","2 garlic cloves","1/4 onion","1/4 tsp turmeric","1 tsp oil","salt","1.5 cups water"],s:["Pressure-cook dal with turmeric and water until soft; mash.","Chop spinach, onion and garlic.","Heat oil, cook garlic and onion until fragrant; add spinach and cook until wilted.","Add dal and salt; simmer 5 minutes, adding a splash of water if thick."]},
+{n:"Cabbage potato curry with roti",t:"30 min",i:["1 potato","1 cup cabbage","1/4 onion","1/4 tsp jeera","1/4 tsp chilli powder","1/2 cup wheat flour","1 tsp oil","salt"],s:["Knead wheat flour with water and salt into a soft dough; rest 10 minutes.","Heat oil, add jeera and onion; cook 2 minutes.","Add diced potato, cabbage, chilli powder, salt and 1/4 cup water; cover and cook until tender.","Roll and cook two rotis on a hot tawa; serve with the curry."]},
+{n:"Egg tomato pepper curry",t:"25 min",i:["2 eggs","2 tomatoes","1/4 onion","2 garlic cloves","1/2 tsp black pepper","1/4 tsp turmeric","1 tsp oil","salt"],s:["Boil eggs for 9 minutes, cool and peel.","Heat oil; cook onion and garlic for 2 minutes.","Add chopped tomatoes, turmeric, pepper and salt; cook until thick and pulpy.","Add eggs and 1/4 cup water; simmer 5 minutes, turning eggs once."]},
+{n:"Moong dal vegetable stew",t:"30 min",i:["1/4 cup moong dal","1 carrot","1 potato","1/4 cup beans","1/4 tsp turmeric","1 tsp oil","salt","2 cups water"],s:["Rinse moong dal and chop carrot, potato and beans.","Add dal, vegetables, turmeric, salt and water to a cooker.","Pressure-cook for 2 whistles; allow pressure to release naturally.","Stir, lightly mash a few vegetables to thicken and simmer 2 minutes."]},
+{n:"Soy pepper stir-fry",t:"20 min",i:["1/4 cup dry soy chunks","1/2 onion","1/4 tsp black pepper","1/4 tsp chilli powder","1 garlic clove","1 tsp oil","salt"],s:["Soak soy chunks in hot water for 10 minutes; rinse and squeeze dry.","Heat oil; cook garlic and onion until lightly golden.","Add soy chunks, pepper, chilli powder and salt.","Stir-fry 5 to 6 minutes until lightly browned; serve with rice or roti."]},
+{n:"Carrot cabbage dal",t:"30 min",i:["1/4 cup toor dal","1 carrot","1 cup cabbage","1 tomato","1/4 tsp turmeric","1 tsp oil","salt","1.5 cups water"],s:["Pressure-cook dal with turmeric and water until soft.","Dice carrot, shred cabbage and chop tomato.","Cook vegetables with a splash of water in a pan until tender.","Add mashed dal and salt; simmer 5 minutes."]},
+{n:"Potato jeera roast with rice",t:"25 min",i:["1 potato","1/2 tsp jeera","1/4 tsp chilli powder","1/4 tsp turmeric","1 tsp oil","salt","1/2 cup rice"],s:["Cook rice separately and keep warm.","Boil potato until just tender, cool and cube.","Heat oil, add jeera, then potato, turmeric, chilli powder and salt.","Roast on medium heat 8 to 10 minutes, turning until edges are golden."]},
+{n:"Tomato garlic soup with toast",t:"20 min",i:["3 tomatoes","2 garlic cloves","1/4 onion","2 slices bread","1 tsp oil","1/4 tsp black pepper","salt","1 cup water"],s:["Chop tomatoes, onion and garlic.","Heat oil; cook garlic and onion for 2 minutes, add tomatoes and cook until soft.","Add water and salt; simmer 8 minutes, then mash or blend carefully.","Season with pepper and serve hot with pan-toasted bread."]},
+{n:"Spinach egg rice",t:"20 min",i:["1 cup cooked rice","1 egg","1 cup spinach","1/4 onion","1 garlic clove","1/4 tsp black pepper","1 tsp oil","salt"],s:["Wash and chop spinach; heat oil in a pan.","Cook onion and garlic for 2 minutes, add spinach and cook until wilted.","Push vegetables aside, scramble egg until fully set.","Add cooked rice, pepper and salt; toss for 2 minutes."]}
+);
+
 </script>
 <script>
 function setup(id,detailId,list){
@@ -250,7 +298,12 @@ draw();
     ["Black pepper","tsp",["black pepper","pepper"]],["Turmeric","tsp",["turmeric"]],
     ["Chilli powder","tsp",["chilli powder"]],["Cooking oil","tsp",["oil"]],
     ["Salt","tsp",["salt"]],["Sugar or jaggery","tsp",["sugar","jaggery"]],
-    ["Water","cups",["water"]],["Bread","slices",["bread"]]
+    ["Water","cups",["water"]],["Bread","slices",["bread"]],
+    ["Ginger","pieces",["ginger"]],["Curry leaves","sprigs",["curry leaves"]],["Coriander leaves","bunches",["coriander leaves","cilantro"]],
+    ["Coconut","pieces",["coconut","grated coconut"]],["Urad dal","cups",["urad dal"]],["Moong dal","cups",["moong dal","green gram dal"]],
+    ["Chana dal","cups",["chana dal"]],["Rava (sooji)","cups",["rava","sooji","semolina"]],["Poha","cups",["poha","flattened rice"]],
+    ["Green peas","cups",["green peas","peas"]],["Beans","pieces",["beans","green beans"]],["Capsicum","pieces",["capsicum","bell pepper"]],
+    ["Spinach","bunches",["spinach","keerai"]],["Cucumber","pieces",["cucumber"]],["Green gram","cups",["whole green gram","green gram"]]
   ];
   const KEY="meal-planner-ingredient-stock-v1", $=id=>document.getElementById(id);
   const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
@@ -312,6 +365,16 @@ draw();
   $("cook-l").addEventListener("click",()=>cook("l"));
   $("cook-d").addEventListener("click",()=>cook("d"));
   draw();
+})();
+</script>
+
+<script>
+(()=>{
+ const key='meal-planner-omitted-recipes-v1';let omitted=[];try{omitted=JSON.parse(localStorage.getItem(key))||[]}catch(e){}
+ const groups=[['Breakfast','b'],['Lunch','l'],['Dinner','d']],catalog=document.getElementById('recipe-catalog');
+ function refreshSelectors(){groups.forEach(([label,slot])=>{const sel=document.getElementById(slot),old=sel.value,available=MEALS[slot].map((d,i)=>({d,i})).filter(x=>!omitted.includes(slot+':'+x.d.n));sel.innerHTML='<option value="">Choose a dish</option>'+available.map(x=>'<option value="'+x.i+'">'+x.d.n+'</option>').join('');if(available.some(x=>String(x.i)===old))sel.value=old;else document.getElementById(({b:'bd',l:'ld',d:'dd'})[slot]).innerHTML='<p class="empty">Choose a dish to see ingredients and steps.</p>';});}
+ function render(){catalog.innerHTML='';groups.forEach(([label,slot])=>{const box=document.createElement('div');box.className='recipe-group';const h=document.createElement('h3');h.textContent=label+' ('+MEALS[slot].length+')';box.appendChild(h);MEALS[slot].forEach(d=>{const row=document.createElement('div');row.className='recipe-review-item'+(omitted.includes(slot+':'+d.n)?' omitted':'');const name=document.createElement('span');name.textContent=d.n;const btn=document.createElement('button');btn.type='button';btn.className='ghost';const isOut=omitted.includes(slot+':'+d.n);btn.textContent=isOut?'Restore':'Omit';btn.addEventListener('click',()=>{const id=slot+':'+d.n;if(omitted.includes(id))omitted=omitted.filter(x=>x!==id);else omitted.push(id);localStorage.setItem(key,JSON.stringify(omitted));render();refreshSelectors();});row.append(name,btn);box.appendChild(row);});catalog.appendChild(box);});}
+ render();refreshSelectors();
 })();
 </script>
 </body>
