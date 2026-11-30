@@ -146,6 +146,46 @@ progress::-webkit-progress-bar{background:#e2eae0}
 @media(max-width:760px){.inventory-list{grid-template-columns:1fr}.inventory-actions{grid-template-columns:1fr 1fr;padding:13px}.inventory-actions>div:first-child{grid-column:1/-1}.inventory-actions button{grid-column:1/-1;width:100%}}
 @media(max-width:380px){.inventory-actions{grid-template-columns:1fr}.inventory-actions>div:first-child,.inventory-actions button{grid-column:1}}
 
+
+/* Kitchen dashboard redesign */
+:root{--green-950:#173b28;--green-800:#245b38;--green-600:#347a45;--green-100:#edf5e9;--cream:#f7f8f3}
+body{background:linear-gradient(145deg,#edf4e9 0%,#f8f9f5 45%,#f2f6ef 100%)}
+main{max-width:1360px;padding:26px clamp(14px,3vw,34px) 56px}
+.hero{padding:26px clamp(20px,3vw,34px);margin-bottom:18px;border-radius:24px;background:linear-gradient(112deg,#173b28 0%,#2c7043 72%,#4d8b53 100%);box-shadow:0 14px 32px rgba(26,73,42,.14)}
+.hero h1{max-width:none;font-size:clamp(1.8rem,4vw,2.65rem);letter-spacing:-.04em}
+.hero .sub{max-width:70ch;margin-top:8px}
+.app-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:8px;border:1px solid #e0e9dc;border-radius:16px;background:rgba(255,255,255,.82);box-shadow:0 4px 14px rgba(30,60,35,.04)}
+.app-nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;color:#365340;text-decoration:none;font-size:.9rem;font-weight:750}
+.app-nav a:hover{background:#edf5e9;color:#245b38}
+.dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.stat-tile{display:flex;align-items:center;gap:12px;min-width:0;padding:15px 17px;border:1px solid #e0e9dc;border-radius:17px;background:#fff;box-shadow:0 5px 16px rgba(30,60,35,.045)}
+.stat-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:#edf5e9;font-size:1.25rem}
+.stat-tile b{display:block;color:#203b29;font-size:1.35rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat-tile span:last-child{display:block;color:#68796b;font-size:.78rem;margin-top:4px}
+.workspace{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.5fr);grid-template-areas:"inventory meals" "spending meals";gap:16px;align-items:start}
+#inventory-card{grid-area:inventory;margin:0}
+.workspace>.meal-grid{grid-area:meals;display:grid;grid-template-columns:1fr;gap:0}
+.workspace>.meal-grid .meal-card{min-height:0;margin:0 0 14px;border-top:3px solid #78a77a}
+.workspace>#spending-card{grid-area:spending;margin:0}
+#recipe-review{margin-top:16px}
+.card{border:1px solid #e0e9dc;border-radius:19px;box-shadow:0 6px 20px rgba(30,60,35,.055)}
+.section-title{font-size:1.08rem}
+.section-title:before{height:20px}
+.inventory-actions{background:#f5f8f2}
+.inventory-list li{background:#fff}
+.inventory-item-name{font-size:.94rem}
+.inventory-item-qty{font-variant-numeric:tabular-nums}
+.recipe-group{background:#fbfcfa}
+.recipe-group summary{padding:14px 16px}
+.recipe-review-item{padding:10px 0}
+.spending-card .nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+#spending-card{grid-area:spending}
+.app-date{margin-left:auto;color:#53705a;font-size:.84rem;font-weight:700;align-self:center;padding:8px 12px}
+.hero .eyebrow{letter-spacing:.12em}
+.cook-row button{width:100%}
+@media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){main{padding-top:14px}.workspace{grid-template-columns:1fr;grid-template-areas:"inventory" "meals" "spending"}.workspace>.meal-grid{grid-template-columns:1fr}.app-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.app-nav a{justify-content:center;padding:9px 5px;font-size:.8rem}.dashboard-stats{gap:8px}.stat-tile{padding:12px 10px;gap:8px}.stat-icon{width:34px;height:34px;flex-basis:34px}.stat-tile b{font-size:1.15rem}.app-date{width:100%;margin:4px 0 0;padding:0 2px}.hero{margin-bottom:14px}.workspace>.meal-grid{gap:0}}
+
 </style>
 </head>
 <body>
@@ -402,5 +442,40 @@ draw();
  render();refreshSelectors();
 })();
 </script>
+
+<script>
+(()=> {
+ const main=document.querySelector('main'),hero=main.querySelector('.hero');
+ document.title='Your Kitchen · Meal Planner';
+ hero.querySelector('h1').textContent='Your Kitchen';
+ hero.querySelector('.sub').textContent='Plan everyday meals, manage your pantry and keep food spending under control.';
+ const nav=document.createElement('nav');nav.className='app-nav';nav.setAttribute('aria-label','Main sections');
+ nav.innerHTML='<a href="#inventory-card">🧺 Pantry</a><a href="#meal-section">🍲 Meal plan</a><a href="#recipe-review">📖 Recipes</a><a href="#spending-card">₹ Expenses</a>';
+ hero.after(nav);
+ const stats=document.createElement('section');stats.className='dashboard-stats';stats.setAttribute('aria-label','Kitchen overview');
+ stats.innerHTML='<div class="stat-tile"><span class="stat-icon">🥬</span><div><b id="stat-stock">0</b><span>Ingredients tracked</span></div></div><div class="stat-tile"><span class="stat-icon">🍽️</span><div><b id="stat-recipes">52</b><span>Recipes in your library</span></div></div><div class="stat-tile"><span class="stat-icon">📅</span><div><b>3</b><span>Daily meal slots</span></div></div><div class="stat-tile"><span class="stat-icon">₹</span><div><b id="stat-spent">₹0</b><span>Food spending so far</span></div></div>';
+ nav.after(stats);
+ const workspace=document.createElement('div');workspace.className='workspace';stats.after(workspace);
+ const meals=main.querySelector('.meal-grid'),inventory=document.getElementById('inventory-card'),spending=main.querySelector('.spending-card'),review=document.getElementById('recipe-review');
+ meals.id='meal-section';meals.setAttribute('aria-label','Breakfast lunch and dinner plan');
+ spending.id='spending-card';
+ workspace.append(inventory,meals,spending);
+ function updateStats(){
+  const stock=JSON.parse(localStorage.getItem('meal-planner-ingredient-stock-v1')||'{}');
+  document.getElementById('stat-stock').textContent=Object.keys(stock).length;
+  document.getElementById('stat-recipes').textContent=typeof MEALS!=='undefined'?Object.values(MEALS).reduce((n,a)=>n+a.length,0):52;
+  const expenses=JSON.parse(localStorage.getItem('meal-tracker-dec-2026')||'[]');
+  document.getElementById('stat-spent').textContent='₹'+expenses.reduce((n,x)=>n+Number(x.a||0),0).toLocaleString('en-IN');
+ }
+ updateStats();
+ const observer=new MutationObserver(updateStats);
+ ['stock-list','spent'].forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{childList:true,subtree:true,characterData:true});});
+ document.getElementById('stock-add').addEventListener('click',()=>setTimeout(updateStats,0));
+ document.getElementById('add').addEventListener('click',()=>setTimeout(updateStats,0));
+ document.querySelectorAll('[id^="cook-"]').forEach(el=>el.addEventListener('click',()=>setTimeout(updateStats,0)));
+ const date=document.createElement('span');date.className='app-date';date.textContent=new Intl.DateTimeFormat('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(new Date());nav.append(date);
+})();
+</script>
+
 </body>
 </html>
