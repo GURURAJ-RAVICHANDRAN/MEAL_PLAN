@@ -186,6 +186,16 @@ main{max-width:1360px;padding:26px clamp(14px,3vw,34px) 56px}
 @media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){main{padding-top:14px}.workspace{grid-template-columns:1fr;grid-template-areas:"inventory" "meals" "spending"}.workspace>.meal-grid{grid-template-columns:1fr}.app-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.app-nav a{justify-content:center;padding:9px 5px;font-size:.8rem}.dashboard-stats{gap:8px}.stat-tile{padding:12px 10px;gap:8px}.stat-icon{width:34px;height:34px;flex-basis:34px}.stat-tile b{font-size:1.15rem}.app-date{width:100%;margin:4px 0 0;padding:0 2px}.hero{margin-bottom:14px}.workspace>.meal-grid{gap:0}}
 
+
+/* Alignment correction: consistent navigation and three meaningful summary metrics */
+.app-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:8px}
+.app-nav a{justify-content:center;text-align:center;min-height:44px;white-space:nowrap}
+.dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-date{display:none}
+@media(max-width:900px){.dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.app-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.app-nav a{white-space:normal}.dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:390px){.dashboard-stats{grid-template-columns:1fr}.stat-tile{justify-content:flex-start}}
+
 </style>
 </head>
 <body>
@@ -453,7 +463,7 @@ draw();
  nav.innerHTML='<a href="#inventory-card">🧺 Pantry</a><a href="#meal-section">🍲 Meal plan</a><a href="#recipe-review">📖 Recipes</a><a href="#spending-card">₹ Expenses</a>';
  hero.after(nav);
  const stats=document.createElement('section');stats.className='dashboard-stats';stats.setAttribute('aria-label','Kitchen overview');
- stats.innerHTML='<div class="stat-tile"><span class="stat-icon">🥬</span><div><b id="stat-stock">0</b><span>Ingredients tracked</span></div></div><div class="stat-tile"><span class="stat-icon">🍽️</span><div><b id="stat-recipes">52</b><span>Recipes in your library</span></div></div><div class="stat-tile"><span class="stat-icon">📅</span><div><b>3</b><span>Daily meal slots</span></div></div><div class="stat-tile"><span class="stat-icon">₹</span><div><b id="stat-spent">₹0</b><span>Food spending so far</span></div></div>';
+ stats.innerHTML='<div class="stat-tile"><span class="stat-icon">🥬</span><div><b id="stat-stock">0</b><span>Ingredients tracked</span></div></div><div class="stat-tile"><span class="stat-icon">🍽️</span><div><b id="stat-recipes">52</b><span>Recipes in your library</span></div></div><div class="stat-tile"><span class="stat-icon">₹</span><div><b id="stat-spent">₹0</b><span>Food spending so far</span></div></div>';
  nav.after(stats);
  const workspace=document.createElement('div');workspace.className='workspace';stats.after(workspace);
  const meals=main.querySelector('.meal-grid'),inventory=document.getElementById('inventory-card'),spending=main.querySelector('.spending-card'),review=document.getElementById('recipe-review');
@@ -473,7 +483,7 @@ draw();
  document.getElementById('stock-add').addEventListener('click',()=>setTimeout(updateStats,0));
  document.getElementById('add').addEventListener('click',()=>setTimeout(updateStats,0));
  document.querySelectorAll('[id^="cook-"]').forEach(el=>el.addEventListener('click',()=>setTimeout(updateStats,0)));
- const date=document.createElement('span');date.className='app-date';date.textContent=new Intl.DateTimeFormat('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(new Date());nav.append(date);
+ // Keep navigation links in a single aligned row; no date item inside the navigation.
 })();
 </script>
 
