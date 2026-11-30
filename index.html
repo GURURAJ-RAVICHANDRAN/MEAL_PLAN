@@ -66,6 +66,15 @@ progress::-moz-progress-bar{border-radius:999px;background:var(--accent)}
 @media(max-width:760px){.meal-grid{grid-template-columns:1fr;gap:0}.meal-card{height:auto}.hero{border-radius:22px}}
 @media(max-width:380px){main{padding-right:14px;padding-left:14px}.nums{gap:7px}.nums div{padding:13px 5px}.nums span{font-size:.72rem}.card{padding:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+.inventory-actions{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin-top:14px}
+.inventory-list{display:grid;gap:9px;list-style:none;margin:16px 0 0;padding:0}
+.inventory-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-raised)}
+.inventory-note{color:var(--muted);font-size:.9rem}
+.cook-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.cook-row button{min-height:42px}
+@media(max-width:600px){.inventory-actions{grid-template-columns:1fr 1fr}.inventory-actions>div:first-child,.inventory-actions button{grid-column:1/-1}.inventory-actions button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -76,10 +85,23 @@ progress::-moz-progress-bar{border-radius:999px;background:var(--accent)}
 <p class="sub">Choose simple meals, see exactly what you need, and keep your monthly food spending on track.</p>
 </header>
 <div class="meal-grid">
-<section class="card meal-card"><h2 class="section-title">Breakfast</h2><label class="l" for="b">Choose a dish</label><select id="b" aria-label="Choose breakfast"></select><div id="bd" aria-live="polite"><p class="empty">Choose a breakfast to see ingredients and steps.</p></div></section>
-<section class="card meal-card"><h2 class="section-title">Lunch</h2><label class="l" for="l">Choose a dish</label><select id="l" aria-label="Choose lunch"></select><div id="ld" aria-live="polite"><p class="empty">Choose a lunch to see ingredients and steps.</p></div></section>
-<section class="card meal-card"><h2 class="section-title">Dinner</h2><label class="l" for="d">Choose a dish</label><select id="d" aria-label="Choose dinner"></select><div id="dd" aria-live="polite"><p class="empty">Choose a dinner to see ingredients and steps.</p></div></section>
+<section class="card meal-card"><h2 class="section-title">Breakfast</h2><label class="l" for="b">Choose a dish</label><select id="b" aria-label="Choose breakfast"></select><div id="bd" aria-live="polite"><p class="empty">Choose a breakfast to see ingredients and steps.</p></div><div class="cook-row"><button class="ghost" id="cook-b" type="button">Mark breakfast cooked</button></div></section>
+<section class="card meal-card"><h2 class="section-title">Lunch</h2><label class="l" for="l">Choose a dish</label><select id="l" aria-label="Choose lunch"></select><div id="ld" aria-live="polite"><p class="empty">Choose a lunch to see ingredients and steps.</p></div><div class="cook-row"><button class="ghost" id="cook-l" type="button">Mark lunch cooked</button></div></section>
+<section class="card meal-card"><h2 class="section-title">Dinner</h2><label class="l" for="d">Choose a dish</label><select id="d" aria-label="Choose dinner"></select><div id="dd" aria-live="polite"><p class="empty">Choose a dinner to see ingredients and steps.</p></div><div class="cook-row"><button class="ghost" id="cook-d" type="button">Mark dinner cooked</button></div></section>
 </div>
+
+<section class="card" id="inventory-card">
+<h2 class="section-title">Ingredient inventory</h2>
+<p class="inventory-note">Add purchased ingredients and quantities. Tomatoes, onions and other vegetables are counted as pieces; pantry items use cups, tablespoons or teaspoons. Stock stays saved on this device.</p>
+<div class="inventory-actions">
+<div><label class="l" for="stock-name">Ingredient</label><select id="stock-name"></select></div>
+<div><label class="l" for="stock-qty">Quantity</label><input id="stock-qty" type="number" min="0.01" step="0.01" placeholder="e.g. 5"></div>
+<div><label class="l" for="stock-unit">Unit</label><select id="stock-unit"></select></div>
+<button id="stock-add" type="button">Add stock</button>
+</div>
+<p id="stock-status" class="status" role="status" aria-live="polite">No ingredients added yet.</p>
+<ul id="stock-list" class="inventory-list"></ul>
+</section>
 <section class="card spending-card"><h2 class="section-title">Spending tracker</h2>
 <div class="nums"><div><b id="spent">0</b><span>Spent (Rs)</span></div><div><b id="left">1800</b><span>Left of target</span></div><div><b>2300</b><span>Hard limit</span></div></div>
 <progress id="bar" max="2300" value="0" aria-label="Food spending against the Rs 2300 hard limit"></progress>
@@ -119,6 +141,21 @@ d:[
 ]
 };
 </script>
+
+<script>
+MEALS.b.push(
+{n:"Onion tomato egg bhurji with roti",t:"20 min",i:["2 eggs","1 tomato","1/2 onion","1 green chilli","1 garlic clove","1/4 tsp turmeric","1/4 tsp chilli powder","1 tsp oil, salt","1/2 cup wheat flour for 2 rotis"],s:["Knead wheat flour with water and a pinch of salt. Roll and cook 2 rotis on a hot tawa.","Heat oil. Add chopped onion, chilli and garlic; cook 3 minutes.","Add tomato, turmeric and chilli powder. Cook until soft.","Add beaten eggs and stir until fully set. Serve with rotis."]},
+{n:"Jeera potato toast",t:"20 min",i:["1 potato","1/4 onion","1/4 tsp jeera","1/4 tsp chilli powder","2 slices bread","1 tsp oil, salt"],s:["Boil the potato until tender, peel and mash.","Heat oil, add jeera and onion. Cook until onion softens.","Add mashed potato, chilli powder and salt. Mix for 2 minutes.","Spread on bread and toast on a pan until crisp on both sides."]}
+);
+MEALS.l.push(
+{n:"Cabbage carrot egg rice",t:"20 min",i:["1 cup cooked rice","1 egg","1/2 cup cabbage","1/2 carrot","1/4 onion","1 garlic clove","1/2 tsp pepper","1 tsp oil, salt"],s:["Heat oil and cook chopped garlic and onion for 2 minutes.","Add cabbage and grated carrot; stir-fry until just tender.","Push vegetables aside, scramble the egg, then mix.","Add cooked rice, pepper and salt. Toss on high heat for 2 minutes."]},
+{n:"Tomato dal with rice",t:"30 min",i:["1/2 cup rice","1/4 cup toor dal","2 tomatoes","1/4 onion","2 garlic cloves","1/4 tsp turmeric","1/4 tsp mustard seeds","1 tsp oil, salt"],s:["Pressure-cook toor dal with turmeric and water until soft; mash.","Cook rice separately.","Heat oil, add mustard seeds, garlic and onion. Cook 2 minutes.","Add chopped tomatoes and salt; cook until pulpy. Stir in dal and simmer 5 minutes. Serve with rice."]}
+);
+MEALS.d.push(
+{n:"Potato tomato rice",t:"30 min",i:["1/2 cup rice","1 potato","1 tomato","1/4 onion","1 green chilli","1/4 tsp jeera","1/4 tsp turmeric","1 tsp oil, salt","1 cup water"],s:["Rinse rice. Dice potato, tomato and onion.","Heat oil, add jeera, onion and chilli. Cook 2 minutes.","Add potato, tomato, turmeric and salt; cook 3 minutes.","Add rice and water. Cover and cook on low until rice is tender. Rest 5 minutes."]},
+{n:"Garlic pepper egg rice",t:"15 min",i:["1 cup cooked rice","2 eggs","2 garlic cloves","1/2 tsp pepper","1/4 onion","1 tsp oil, salt"],s:["Heat oil and cook chopped garlic and onion until fragrant.","Add beaten eggs and scramble until fully cooked.","Add cooked rice, pepper and salt.","Stir-fry for 2 to 3 minutes and serve hot."]}
+);
+</script>
 <script>
 function setup(id,detailId,list){
 const sel=document.getElementById(id),box=document.getElementById(detailId);
@@ -156,6 +193,84 @@ const a=Number(document.getElementById('amt').value);
 if(a>0){items.push({a:a,n:document.getElementById('note').value.trim(),t:Date.now()});document.getElementById('amt').value='';document.getElementById('note').value='';save()}
 });
 draw();
+</script>
+
+<script>
+(() => {
+  const MASTER = [
+    ["Tomato","pieces",["tomatoes","tomato"]],["Onion","pieces",["onions","onion"]],
+    ["Potato","pieces",["potatoes","potato"]],["Carrot","pieces",["carrots","carrot"]],
+    ["Green chilli","pieces",["green chillies","green chilli"]],["Cabbage","pieces",["cabbage"]],
+    ["Garlic","cloves",["garlic"]],["Egg","pieces",["eggs","egg"]],["Lemon","pieces",["lemons","lemon"]],
+    ["Rice","cups",["rice"]],["Toor dal","cups",["toor dal"]],["Wheat flour","cups",["wheat flour"]],
+    ["Soy chunks","cups",["soy chunks"]],["Peanuts","tbsp",["roasted peanuts","peanuts"]],
+    ["Mustard seeds","tsp",["mustard seeds"]],["Jeera (cumin)","tsp",["jeera","cumin"]],
+    ["Black pepper","tsp",["black pepper","pepper"]],["Turmeric","tsp",["turmeric"]],
+    ["Chilli powder","tsp",["chilli powder"]],["Cooking oil","tsp",["oil"]],
+    ["Salt","tsp",["salt"]],["Sugar or jaggery","tsp",["sugar","jaggery"]],
+    ["Water","cups",["water"]],["Bread","slices",["bread"]]
+  ];
+  const KEY="meal-planner-ingredient-stock-v1", $=id=>document.getElementById(id);
+  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  let stock={}; try{stock=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  const name=$("stock-name"),qty=$("stock-qty"),unit=$("stock-unit"),status=$("stock-status"),list=$("stock-list");
+  MASTER.forEach(m=>{const o=document.createElement("option");o.value=m[0];o.textContent=m[0];name.appendChild(o);});
+  function setUnit(){const m=MASTER.find(x=>x[0]===name.value);unit.innerHTML="";const o=document.createElement("option");o.value=m[1];o.textContent=m[1];unit.appendChild(o);}
+  name.addEventListener("change",setUnit);setUnit();
+  function draw(){
+    list.innerHTML="";
+    Object.entries(stock).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([k,v])=>{
+      const li=document.createElement("li"),s=document.createElement("span"),b=document.createElement("button");
+      s.textContent=v.name+": "+v.qty+" "+v.unit;b.className="ghost";b.type="button";b.textContent="Remove";
+      b.addEventListener("click",()=>{delete stock[k];save();});li.append(s,b);list.appendChild(li);
+    });
+    status.textContent=Object.keys(stock).length?Object.keys(stock).length+" ingredients currently tracked.":"No ingredients added yet.";
+  }
+  function save(){localStorage.setItem(KEY,JSON.stringify(stock));draw();}
+  $("stock-add").addEventListener("click",()=>{
+    const n=name.value,q=Number(qty.value),u=unit.value,k=norm(n);
+    if(!Number.isFinite(q)||q<=0){status.textContent="Enter a quantity greater than zero.";return;}
+    stock[k]={name:n,qty:Number(((stock[k]?.qty||0)+q).toFixed(2)),unit:u};
+    qty.value="";save();
+  });
+  function parseAmount(s){
+    const m=s.match(/(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)/);if(!m)return null;
+    const v=m[0].replace(/\s+/g," ");if(v.includes(" ")){const p=v.split(" ");return Number(p[0])+Number(p[1].split("/")[0])/Number(p[1].split("/")[1]);}
+    if(v.includes("/")){const p=v.split("/");return Number(p[0])/Number(p[1]);}return Number(v);
+  }
+  function requirements(dish){
+    const needs={};
+    dish.i.forEach(line=>{
+      MASTER.forEach(m=>{
+        const aliases=m[2].slice().sort((a,b)=>b.length-a.length);
+        for(const alias of aliases){
+          const escaped=alias.replace(/ /g,"\\s+");
+          const re=new RegExp("(^|[^a-z])([^,;]*?)(?:\\s+)"+escaped+"(?=$|[^a-z])","i");
+          const found=line.toLowerCase().match(re);if(!found)continue;
+          const amount=parseAmount(found[2]);if(amount===null)continue;
+          const k=norm(m[0]);needs[k]=(needs[k]||0)+amount;break;
+        }
+      });
+    });
+    return needs;
+  }
+  function cook(slot){
+    const select=$(slot),arr=MEALS[slot];
+    if(select.value===""){status.textContent="Choose a recipe first.";return;}
+    const dish=arr[Number(select.value)],needs=requirements(dish),short=[];
+    Object.entries(needs).forEach(([k,n])=>{
+      const m=MASTER.find(x=>norm(x[0])===k),v=stock[k],have=v?v.qty:0;
+      if(have+1e-9<n)short.push(m[0]+" (need "+n.toFixed(2)+" "+m[1]+", have "+have.toFixed(2)+")");
+    });
+    if(short.length){status.textContent="Insufficient stock: "+short.join("; ")+". Add the missing items before marking cooked.";return;}
+    Object.entries(needs).forEach(([k,n])=>{stock[k].qty=Number((stock[k].qty-n).toFixed(2));if(stock[k].qty<=0)delete stock[k];});
+    save();status.textContent="Marked "+dish.n+" as cooked. Matched ingredient quantities were deducted.";
+  }
+  $("cook-b").addEventListener("click",()=>cook("b"));
+  $("cook-l").addEventListener("click",()=>cook("l"));
+  $("cook-d").addEventListener("click",()=>cook("d"));
+  draw();
+})();
 </script>
 </body>
 </html>
