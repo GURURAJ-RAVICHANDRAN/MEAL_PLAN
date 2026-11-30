@@ -252,6 +252,59 @@ main{max-width:1360px;padding:26px clamp(14px,3vw,34px) 56px}
   .stat-tile span:last-child{font-size:.61rem}
 }
 
+
+/* Rich kitchen palette and mobile pantry helpers */
+:root{--bg:#f1eee5;--surface:#fffaf0;--surface-raised:#f8f1e4;--surface-soft:#e9efe3;--text:#26372b;--muted:#667365;--accent:#386b4b;--accent-strong:#28543a;--on-accent:#fffaf0;--gold:#a65e36;--line:#e2d8c7;--danger:#a94335;--shadow:0 9px 26px rgba(70,55,31,.09)}
+body{background:radial-gradient(ellipse at 90% 0%,#e7eddf 0,transparent 38%),linear-gradient(180deg,#f0eadc 0,#f8f5ed 340px,#f1eee5 100%);color:var(--text)}
+.hero{background:linear-gradient(125deg,#254b36 0%,#39734e 68%,#a66b48 135%);box-shadow:0 16px 38px rgba(48,75,48,.2)}
+.card{background:linear-gradient(155deg,#fffdf7,#fff8eb);border-color:#e6ddcd}
+.meal-card{border-top-color:#c17a52}
+.section-title:before{background:#c17a52}
+button{background:#386b4b}
+button:hover{background:#28543a}
+button.ghost{background:#edf1e6;color:#315b3c;border-color:#d8e2d3}
+select,input{background:#fffdf8;border-color:#d9d0bf;color:#2b3b2e}
+.empty{background:#fbf7ed;border-color:#e3d8c5}
+.time{background:#f8eadc;border-color:#eed5c0;color:#92532f}
+#bd ul li,#ld ul li,#dd ul li{background:#fbf7ed;border-color:#ece2d2}
+.nums div,.stat-tile{background:#f6f0e4;border-color:#e8decc}
+.nums b,.stat-tile b{color:#386b4b}
+.inventory-list li,.log li{background:#fffdf8;border-color:#e8decc}
+.inventory-actions{background:#f6f0e4;border-color:#e8decc}
+.inventory-toggle{background:#eaf1e5;border-color:#d6e3d1;color:#315b3c}
+.recipe-group{background:#fbf7ed}
+.recipe-group summary:after{color:#a65e36}
+#stock-status{background:#edf4e9;color:#315b3c;border-color:#d9e6d4}
+.theme-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.theme-tools span{color:#e6eee4;font-size:.82rem;font-weight:700}
+.theme-tools button{min-height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.13);color:#fff;font-size:.8rem;box-shadow:none}
+.theme-tools button[aria-pressed=true]{background:#fff;color:#28543a}
+.quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.quick-actions button{min-height:44px;flex:1 1 150px}
+.smart-panel{padding:14px;margin:0 0 14px;border:1px solid #dfe7d8;border-radius:15px;background:#f4f7ed}
+.smart-panel h3{margin:0 0 8px;color:#315b3c;font-size:1rem}
+.smart-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.smart-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border:1px solid #e4e8dc;border-radius:12px;background:#fffdf8}
+.smart-list small{display:block;color:#687568;font-size:.78rem}
+.smart-list button{min-height:38px;padding:0 11px;font-size:.8rem;white-space:nowrap}
+.match-ready{color:#2d7543;font-weight:800}
+.match-missing{color:#a34c38;font-weight:800}
+.low-stock-panel{margin:12px 0;padding:13px;border:1px solid #ecd2bd;border-radius:14px;background:#fff2e8;color:#77432e}
+.low-stock-panel strong{display:block;margin-bottom:5px}
+.low-stock-panel ul{margin:6px 0 0;padding-left:20px}
+body[data-theme="night"]{--bg:#17231c;--surface:#203329;--surface-raised:#263c30;--surface-soft:#2d4435;--text:#f4f1e7;--muted:#c0cbbd;--line:#3d5946;--gold:#e7b17e;--danger:#ffad98;--shadow:0 10px 28px rgba(0,0,0,.2);background:linear-gradient(160deg,#18271e,#101a14 85%);color:var(--text)}
+body[data-theme="night"] .card,body[data-theme="night"] .stat-tile,body[data-theme="night"] .nums div,body[data-theme="night"] .inventory-list li,body[data-theme="night"] .log li,body[data-theme="night"] .smart-list li{background:#203329;border-color:#3d5946}
+body[data-theme="night"] .section-title,body[data-theme="night"] .stat-tile b,body[data-theme="night"] .nums b,body[data-theme="night"] .inventory-item-name{color:#e9f0e4}
+body[data-theme="night"] label.l,body[data-theme="night"] .inventory-note,body[data-theme="night"] .stat-tile span:last-child{color:#c0cbbd}
+body[data-theme="night"] select,body[data-theme="night"] input{background:#17271e;color:#f4f1e7;border-color:#49634f}
+body[data-theme="night"] .inventory-actions,body[data-theme="night"] .smart-panel,body[data-theme="night"] .recipe-group,body[data-theme="night"] #bd ul li,body[data-theme="night"] #ld ul li,body[data-theme="night"] #dd ul li{background:#263c30;border-color:#405b48;color:#f1f3e9}
+body[data-theme="night"] .inventory-toggle,body[data-theme="night"] button.ghost{background:#304b39;color:#eff5e9;border-color:#49634f}
+body[data-theme="night"] .smart-panel h3{color:#dcebd6}
+body[data-theme="night"] .smart-list small{color:#c0cbbd}
+body[data-theme="night"] #stock-status{background:#263f2d;color:#dcebd6;border-color:#49634f}
+body[data-theme="night"] .low-stock-panel{background:#493328;color:#ffe0c8;border-color:#76513d}
+@media(max-width:700px){.theme-tools{margin-top:12px}.quick-actions{display:grid;grid-template-columns:1fr}.smart-list li{align-items:flex-start}.smart-list button{min-height:42px}}
+
 </style>
 </head>
 <body>
@@ -555,6 +608,65 @@ draw();
  document.getElementById('add').addEventListener('click',()=>setTimeout(updateStats,0));
  document.querySelectorAll('[id^="cook-"]').forEach(el=>el.addEventListener('click',()=>setTimeout(updateStats,0)));
  // Keep navigation links in a single aligned row; no date item inside the navigation.
+})();
+</script>
+
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const STOCK_KEY='meal-planner-ingredient-stock-v1';
+ const THEME_KEY='your-kitchen-theme-v1';
+ const readStock=()=>{try{return JSON.parse(localStorage.getItem(STOCK_KEY))||{}}catch(e){return {}}};
+ const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const aliases=[
+  ['tomato',['tomato','tomatoes']],['onion',['onion','onions']],['potato',['potato','potatoes']],
+  ['carrot',['carrot','carrots']],['green chilli',['green chilli','green chillies']],
+  ['cabbage',['cabbage']],['garlic',['garlic']],['egg',['egg','eggs']],['lemon',['lemon','lemons']],
+  ['rice',['rice']],['toor dal',['toor dal']],['wheat flour',['wheat flour']],['soy chunks',['soy chunks']],
+  ['peanuts',['roasted peanuts','peanuts']],['mustard seeds',['mustard seeds']],['jeera (cumin)',['jeera','cumin']],
+  ['black pepper',['black pepper','pepper']],['turmeric',['turmeric']],['chilli powder',['chilli powder']],
+  ['cooking oil',['cooking oil','oil']],['salt',['salt']],['sugar or jaggery',['sugar','jaggery']],
+  ['water',['water']],['bread',['bread']],['ginger',['ginger']],['curry leaves',['curry leaves']],
+  ['coriander leaves',['coriander leaves','cilantro']],['coconut',['coconut','grated coconut']],
+  ['urad dal',['urad dal']],['moong dal',['moong dal','green gram dal']],['chana dal',['chana dal']],
+  ['rava (sooji)',['rava','sooji','semolina']],['poha',['poha','flattened rice']],
+  ['green peas',['green peas','peas']],['beans',['green beans','beans']],['capsicum',['capsicum','bell pepper']],
+  ['spinach',['spinach','keerai']],['cucumber',['cucumber']],['green gram',['whole green gram','green gram']]
+ ];
+ function parseQty(s){const m=String(s).match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)/);if(!m)return null;const v=m[0];if(v.includes(' ')){const p=v.split(' ');return Number(p[0])+Number(p[1].split('/')[0])/Number(p[1].split('/')[1]);}if(v.includes('/')){const p=v.split('/');return Number(p[0])/Number(p[1]);}return Number(v);}
+ function needsFor(dish){const needs={};dish.i.forEach(line=>{const low=line.toLowerCase();let matched=false;for(const [key,names] of aliases){for(const a of names){const at=low.indexOf(a);if(at<0)continue;const amount=parseQty(line.slice(0,at).trim());if(amount!==null){needs[key]=(needs[key]||0)+amount;matched=true;break;}}if(matched)break;}});return needs;}
+ function stockKeyFor(key,stock){const candidates=aliases.find(x=>x[0]===key)?.[1]||[key];return Object.keys(stock).find(k=>{const n=norm(stock[k].name||k);return candidates.some(a=>n===norm(a)||norm(a)===norm(key));});}
+ function evaluate(dish,stock){const needs=needsFor(dish),missing=[];Object.entries(needs).forEach(([key,qty])=>{const sk=stockKeyFor(key,stock),have=sk?Number(stock[sk].qty)||0:0;if(have+1e-8<qty)missing.push({name:key,need:qty,have});});return {ready:missing.length===0,missing,matched:Object.keys(needs).length};}
+ const hero=document.querySelector('.hero');
+ const themeTools=document.createElement('div');themeTools.className='theme-tools';
+ themeTools.innerHTML='<span>Color theme</span><button type="button" data-theme-choice="day">Sage &amp; Clay</button><button type="button" data-theme-choice="night">Forest Night</button>';
+ hero.appendChild(themeTools);
+ function setTheme(theme){document.body.dataset.theme=theme==='night'?'night':'day';localStorage.setItem(THEME_KEY,document.body.dataset.theme);themeTools.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===document.body.dataset.theme)));}
+ themeTools.addEventListener('click',e=>{const b=e.target.closest('[data-theme-choice]');if(b)setTheme(b.dataset.themeChoice);});
+ let savedTheme='day';try{savedTheme=localStorage.getItem(THEME_KEY)||'day'}catch(e){}setTheme(savedTheme);
+ const meals=document.getElementById('meal-section');
+ const actions=document.createElement('div');actions.className='quick-actions';
+ actions.innerHTML='<button type="button" id="cook-suggestions">✨ What can I cook now?</button>';
+ const panel=document.createElement('section');panel.className='smart-panel';panel.id='smart-match-panel';panel.hidden=true;
+ panel.innerHTML='<h3>Ready with your pantry</h3><div id="smart-match-content"></div>';
+ meals.before(actions,panel);
+ const inventory=document.getElementById('inventory-card');
+ const low=document.createElement('section');low.className='low-stock-panel';low.id='low-stock-panel';low.setAttribute('aria-live','polite');
+ inventory.insertBefore(low,document.getElementById('stock-status'));
+ function allDishes(){return [['Breakfast','b'],['Lunch','l'],['Dinner','d']].flatMap(([label,slot])=>MEALS[slot].map((dish,index)=>({label,slot,index,dish})));}
+ function updateSmartUI(){
+  const stock=readStock(),all=allDishes(),ready=all.filter(x=>evaluate(x.dish,stock).ready),lowItems=Object.values(stock).filter(v=>{const q=Number(v.qty)||0;const u=String(v.unit||'').toLowerCase();const threshold=u==='pieces'?2:u==='cloves'?3:u==='cups'?.5:u==='tsp'?2:u==='tbsp'?1:u==='slices'?2:u==='sprigs'?2:u==='bunches'?.5:1;return q>0&&q<=threshold;});
+  low.innerHTML=lowItems.length?'<strong>⚠ Running low on '+lowItems.length+' ingredient'+(lowItems.length===1?'':'s')+'</strong><ul>'+lowItems.map(v=>'<li>'+v.name+': '+v.qty+' '+v.unit+' left</li>').join('')+'</ul>':'<strong>✓ Pantry stock looks good</strong><span>No low-stock items based on the current reminder levels.</span>';
+  document.querySelectorAll('.meal-card').forEach(card=>{const slot=card.querySelector('select')?.id,sel=card.querySelector('select');if(!sel||!MEALS[slot])return;Array.from(sel.options).forEach(opt=>{if(!opt.value)return;const result=evaluate(MEALS[slot][Number(opt.value)],stock);opt.textContent=MEALS[slot][Number(opt.value)].n+(result.ready?' · ✓ Ready':' · '+result.missing.length+' missing');});});
+  const content=$('smart-match-content');if(!ready.length){content.innerHTML='<p class="inventory-note">No complete recipe matches yet. Add or update pantry quantities to see meals you can cook.</p>';return;}
+  content.innerHTML='<p class="inventory-note">'+ready.length+' recipe'+(ready.length===1?'':'s')+' can be made with your tracked stock.</p><ul class="smart-list">'+ready.slice(0,12).map(x=>'<li><div><strong>'+x.dish.n+'</strong><small>'+x.label+' · '+x.dish.t+'</small></div><button type="button" data-slot="'+x.slot+'" data-index="'+x.index+'">Choose meal</button></li>').join('')+'</ul>';
+ }
+ $('cook-suggestions').addEventListener('click',()=>{panel.hidden=!panel.hidden;if(!panel.hidden){updateSmartUI();panel.scrollIntoView({behavior:'smooth',block:'nearest'});}});
+ $('smart-match-content').addEventListener('click',e=>{const b=e.target.closest('button[data-slot]');if(!b)return;const sel=$(b.dataset.slot);sel.value=b.dataset.index;sel.dispatchEvent(new Event('change'));$('smart-match-panel').hidden=true;$('meal-section').scrollIntoView({behavior:'smooth',block:'start'});});
+ ['stock-add','cook-b','cook-l','cook-d'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(updateSmartUI,40)));
+ const stockList=$('stock-list');new MutationObserver(updateSmartUI).observe(stockList,{childList:true,subtree:true});
+ updateSmartUI();
 })();
 </script>
 
