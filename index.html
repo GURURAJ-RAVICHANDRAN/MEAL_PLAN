@@ -203,6 +203,55 @@ main{max-width:1360px;padding:26px clamp(14px,3vw,34px) 56px}
 #stock-list[hidden]{display:none!important}
 #stock-list:not([hidden]){margin-top:12px}
 
+
+/* Mobile-first app navigation and touch layout */
+@media(max-width:700px){
+  html{scroll-padding-bottom:92px}
+  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+  .hero{padding:20px 18px;margin-bottom:12px;border-radius:18px}
+  .hero h1{font-size:1.85rem}
+  .hero .sub{font-size:.94rem;line-height:1.45}
+  .app-nav{
+    position:fixed;z-index:1000;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;
+    margin:0;padding:7px 5px;border:1px solid #d5e2d3;border-radius:18px;
+    background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(25,55,32,.2);
+    backdrop-filter:blur(14px)
+  }
+  .app-nav a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:5px 2px;border-radius:12px;font-size:.68rem;line-height:1.15}
+  .app-nav a:active{background:#e8f2e5}
+  .dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+  .stat-tile{display:block;text-align:center;padding:10px 5px;border-radius:13px}
+  .stat-icon{width:28px;height:28px;margin:0 auto 5px;font-size:1rem;border-radius:9px}
+  .stat-tile b{font-size:1rem}
+  .stat-tile span:last-child{font-size:.65rem;line-height:1.2}
+  .workspace{gap:12px}
+  .card{padding:16px;margin-bottom:12px;border-radius:16px}
+  .section-title{font-size:1rem;margin-bottom:12px}
+  .meal-card{padding:16px}
+  .meal-card select{min-height:50px}
+  .cook-row{margin-top:12px}
+  .cook-row button{min-height:46px}
+  .inventory-actions{gap:9px;padding:11px}
+  .inventory-toggle{min-height:46px}
+  .inventory-list li{padding:11px 12px}
+  #recipe-review{margin-top:12px}
+  #recipe-catalog{gap:8px}
+  .recipe-group summary{min-height:48px;padding:12px}
+  .recipe-review-item button{min-height:40px}
+  #spending-card progress{height:14px}
+  #amt,#note,#add{min-height:48px}
+  #meal-section,#inventory-card,#recipe-review,#spending-card{scroll-margin-top:12px;scroll-margin-bottom:100px}
+}
+@media(max-width:380px){
+  .app-nav{left:7px;right:7px;padding:6px 3px}
+  .app-nav a{font-size:.63rem}
+  .dashboard-stats{gap:4px}
+  .stat-tile{padding:9px 3px}
+  .stat-tile span:last-child{font-size:.61rem}
+}
+
 </style>
 </head>
 <body>
